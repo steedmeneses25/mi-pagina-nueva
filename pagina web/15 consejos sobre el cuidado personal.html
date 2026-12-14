@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>15 consejos de cuidado personal 💛</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ============ Paleta ============ */
+        :root {
+            --tinta:   #3a2f2f;
+            --texto:   #55484a;
+            --suave:   #7c6c6e;
+            --durazno: #ffb74d;
+            --rosa:    #f06292;
+            --lila:    #9a8ce0;
+            --menta:   #7ed3b2;
+            --tarjeta: rgba(255, 255, 255, 0.78);
+            --sombra:  0 14px 36px rgba(190, 130, 90, 0.16);
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Nunito', 'Segoe UI', Arial, sans-serif;
+            color: var(--texto);
+            line-height: 1.8;
+            text-align: center;
+            padding: 46px 18px 100px;
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe8f0 30%, #f3ecff 62%, #e8f8f1 100%);
+            background-size: 300% 300%;
+            animation: fondoGradiente 18s ease infinite;
+            overflow-x: hidden;
+        }
+        @keyframes fondoGradiente {
+            0%   { background-position: 0% 50%; }
+            50%  { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .barra-progreso {
+            position: fixed;
+            top: 0; left: 0;
+            height: 5px;
+            width: 0%;
+            background: linear-gradient(90deg, var(--durazno), var(--rosa), var(--lila));
+            z-index: 1200;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .burbuja {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.4;
+            z-index: 0;
+            pointer-events: none;
+            animation: flotarBurbuja 15s ease-in-out infinite;
+        }
+        .burbuja.b1 { width: 340px; height: 340px; background: #ffd9a8; top: -90px;  left: -80px; }
+        .burbuja.b2 { width: 280px; height: 280px; background: #ffc3da; bottom: -70px; right: -70px; animation-delay: -5s; }
+        .burbuja.b3 { width: 240px; height: 240px; background: #d6cdf8; top: 45%;  left: 58%; animation-delay: -9s; }
+        @keyframes flotarBurbuja {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50%      { transform: translate(28px, -34px) scale(1.08); }
+        }
+
+        main { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; }
+
+        .tarjeta {
+            position: relative;
+            overflow: hidden;
+            background: var(--tarjeta);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.92);
+            border-radius: 24px;
+            padding: 34px 36px;
+            margin: 26px 0;
+            box-shadow: var(--sombra);
+            transition: transform .35s ease, box-shadow .35s ease;
+        }
+        .tarjeta::after {
+            content: "";
+            position: absolute;
+            top: 0; left: -70%;
+            width: 45%; height: 100%;
+            background: linear-gradient(105deg, transparent, rgba(255, 255, 255, .55), transparent);
+            transform: skewX(-20deg);
+            transition: left .8s ease;
+            pointer-events: none;
+        }
+        .tarjeta:hover::after { left: 135%; }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity .7s ease, transform .7s ease;
+        }
+        .reveal.visible { opacity: 1; transform: none; }
+        .hero { animation: heroIn 1s ease both; }
+        @keyframes heroIn {
+            from { opacity: 0; transform: translateY(28px); }
+            to   { opacity: 1; transform: none; }
+        }
+
+        h1, h2, h3 {
+            font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+            color: var(--tinta);
+            line-height: 1.35;
+            margin: .3em 0 .7em;
+        }
+        h1 { font-size: 1.85rem; padding-bottom: 8px; }
+        h1::after {
+            content: "";
+            display: block;
+            height: 4px;
+            width: 74px;
+            margin: 10px auto 0;
+            border-radius: 4px;
+            background: linear-gradient(90deg, var(--durazno), var(--rosa), var(--lila));
+        }
+        h2 { font-size: 1.18rem; font-weight: 600; }
+        h3 { font-size: 1.1rem; color: #8a4b63; margin: 0; }
+        p  { margin: .8em 0; }
+
+        h1[style*="red"]   { color: #e0567a !important; }
+        h1[style*="blue"]  { color: #5b6fd6 !important; }
+
+        .hero { position: relative; }
+        .hero-emoji {
+            position: absolute;
+            font-size: 1.7rem;
+            opacity: .85;
+            animation: flotarEmoji 3.6s ease-in-out infinite;
+            pointer-events: none;
+        }
+        .hero-emoji.e1 { top: 18px; left: 8%;  }
+        .hero-emoji.e2 { top: 34px; right: 10%; animation-delay: -1.2s; }
+        .hero-emoji.e3 { bottom: 24px; left: 14%; animation-delay: -2.1s; font-size: 1.4rem; }
+        .hero-emoji.e4 { bottom: 30px; right: 14%; animation-delay: -.7s; font-size: 1.4rem; }
+        @keyframes flotarEmoji {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50%      { transform: translateY(-12px) rotate(8deg); }
+        }
+
+        .hero .titulo-principal {
+            font-size: 2.25rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #f06292, #ff9d4d, #9a8ce0, #f06292);
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: brilloTitulo 6s ease infinite;
+        }
+        @keyframes brilloTitulo {
+            0%, 100% { background-position: 0% 50%; }
+            50%      { background-position: 100% 50%; }
+        }
+        .contador-consejos {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 8px;
+            background: linear-gradient(135deg, #fff0dd, #ffe0ec);
+            border: 1px solid #ffd3a8;
+            border-radius: 999px;
+            padding: 8px 22px;
+            margin: 6px 0 14px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            color: #b05a36;
+        }
+        .contador-consejos span { font-size: 1.5rem; }
+        .hero .frase-inicial {
+            font-size: 1.08rem;
+            color: var(--suave);
+            max-width: 660px;
+            margin: 14px auto;
+        }
+
+        .consejo {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 18px;
+            padding: 18px 20px;
+            margin: 15px 0;
+            text-align: left;
+            transition: transform .3s ease, box-shadow .3s ease;
+        }
+        .consejo:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 14px 28px rgba(190, 130, 90, .22);
+        }
+        .num-consejo {
+            flex: 0 0 auto;
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: #fff;
+            background: linear-gradient(135deg, var(--durazno), var(--rosa));
+            box-shadow: 0 6px 14px rgba(240, 120, 150, .3);
+        }
+        .consejo .texto-consejo h3 { margin-bottom: .3em; }
+        .consejo .texto-consejo p { margin: 0; font-size: .98rem; }
+
+        .frase-destacada {
+            background: linear-gradient(135deg, #fff0dd, #ffe0ec);
+            border-left: 5px solid var(--rosa);
+            border-radius: 16px;
+            padding: 22px 26px;
+            margin: 16px 0;
+            color: #6d4452;
+            font-size: 1.05rem;
+        }
+        .titulo-cierre {
+            font-size: 1.9rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #f06292, #ff9d4d);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 20px;
+            display: block;
+            margin: 24px auto 8px;
+            box-shadow: 0 14px 30px rgba(190, 130, 90, .22);
+            transition: transform .45s ease, box-shadow .45s ease;
+        }
+        img:hover { transform: scale(1.03); box-shadow: 0 20px 38px rgba(190, 130, 90, .32); }
+        img.flotante { animation: flotar 4.6s ease-in-out infinite; }
+        @keyframes flotar {
+            0%, 100% { transform: translateY(0); }
+            50%      { transform: translateY(-12px); }
+        }
+
+        .boton-arriba {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 54px;
+            height: 54px;
+            border: none;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--durazno), var(--rosa));
+            color: #fff;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(240, 120, 150, .35);
+            z-index: 1100;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: all .4s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .boton-arriba.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+            animation: pulso 2.2s ease-in-out infinite;
+        }
+        @keyframes pulso {
+            0%, 100% { box-shadow: 0 8px 20px rgba(240, 120, 150, .35); }
+            50%      { box-shadow: 0 8px 28px rgba(240, 120, 150, .65); }
+        }
+        .boton-arriba:hover { transform: translateY(-4px); }
+        .boton-arriba:active { transform: translateY(0); }
+
+        footer {
+            margin-top: 40px;
+            color: var(--suave);
+            font-size: .92rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+            .reveal { opacity: 1; transform: none; }
+        }
+
+        @media (max-width: 600px) {
+            body { padding: 28px 12px 90px; }
+            .tarjeta { padding: 24px 20px; }
+            .hero .titulo-principal { font-size: 1.65rem; }
+            h1 { font-size: 1.5rem; }
+            .consejo { flex-direction: column; gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="barra-progreso" id="barraProgreso"></div>
+    <div class="burbuja b1" aria-hidden="true"></div>
+    <div class="burbuja b2" aria-hidden="true"></div>
+    <div class="burbuja b3" aria-hidden="true"></div>
+
+    <main>
+
+        <section class="tarjeta hero">
+            <span class="hero-emoji e1">💛</span>
+            <span class="hero-emoji e2">🧴</span>
+            <span class="hero-emoji e3">🧘</span>
+            <span class="hero-emoji e4">✨</span>
+
+            <h1 class="titulo-principal"><strong>15 consejos sobre el cuidado personal ❤🤍</strong></h1>
+            <div class="contador-consejos"><span id="numeroConsejos">0</span> consejos para ti</div>
+            <p class="frase-inicial"><strong>Cuidarte es la forma más hermosa de quererte. Aquí tienes acciones sencillas que puedes poner en práctica cada día para vivir con más calma, salud y alegría.</strong></p>
+            <img class="flotante" src="cuidado personal.webp" alt="Cuidado personal — amor propio y bienestar">
+        </section>
+
+        <section class="tarjeta reveal">
+            <h1><strong>Todos los consejos 🌷</strong></h1>
+
+            <div class="consejo">
+                <div class="num-consejo">1</div>
+                <div class="texto-consejo">
+                    <h3>😴 Duerme lo necesario</h3>
+                    <p><strong>Intenta dormir entre 7 y 9 horas cada noche. Mantén horarios fijos, evita pantallas una hora antes de acostarte y mantén tu habitación oscura, tranquila y a una temperatura agradable.</strong></p>
+                </div>
+            </div>
+
+            <div class="consejo">
+                <div class="num-consejo">2</div>
+                <div class="texto-consejo">
+                    <h3>💧 Hidrátate a diario</h3>
+                    <p><strong>Bebe al menos 2 litros de agua al día. Ayuda a tu piel, tu digestión, tu concentración y tu energía. Evita abusar de bebidas azucaradas o con exceso de cafeína.</strong></p>
+                </div>
+            </div>
+
+            <div class="consejo">
+                <div class="num-consejo">3</div>
+                <div class="texto-consejo">
+                    <h3>🧼 Cuida tu higiene diaria</h3>
+                    <p><strong>Dúchate con productos suaves, cuida tu cabello según su tipo, lava bien tus manos y mantén tu higiene bucal: cepíllate los dientes 3 veces al día y usa hilo dental.</strong></p>
+                </div>
+            </div>
+
+            <div class="consejo">
+                <div class="num-consejo">4</div>
+                <div class="texto-consejo">
+                    <h3>🥗 Aliméntate con equilibrio</h3>
+                    <p><strong>Prioriza frutas, verduras, proteínas magras y cereales integrales. No te saltes comidas y trata de comer con calma, disfrutando lo que comes.</strong></p>
+                </div>
+            </div>
+
+            <div class="consejo">
+                <div class="num-consejo">5</div>
+                <div class="texto-consejo">
+                    <h3>🏃 Muévete con constancia</h3>
+                    <p><strong>Realiza al menos 30 minutos de actividad física al día: caminar, bailar, correr, practicar un deporte o estirar. El ejercicio fortalece tu cuerpo y mejora tu estado de ánimo.</strong></p>
+                </div>
+            </div>
+
+            <div class="consejo">
+                <div class="num-consejo">6</div>
+                <div class="texto-consejo">
+                    <h3>🧠 Descansa tu mente</h3>
+                    <p><strong>Dedica unos minutos al día a desconectar: medita, respira profundo, lee o simplemente permanece en silencio. No lleves asuntos laborales o preocupaciones a todos los momentos del día.</strong></p>
+                </div>
+            </div>
+
+            <div class="consejo">
+                <div class="num-consejo">7</div>
+                <div class="texto-consejo">
+                    <h3>✨ Cuida tu piel</h3>
+                    <p><strong>Límpiala, hidrátala y usa protector solar todos los días, incluso si está nublado. Adapta los productos a tu tipo de piel y evita tocarte el rostro con las manos sucias.</strong></p>
+                </div>
+            </div>
+
+            <div class="consejo">
+                <div class="num-consejo">8</div>
+                <div class="texto-consejo">
+                    <h3>👁️ Protege tu vista</h3>
+                    <p><strong>Descansa la vista cada 20 minutos si usas pantallas: mira a 6 metros de distancia durante 20 segundos. Ajusta el brillo y mantén una distancia adecuada del móvil o el ordenador.</strong></p>
+                </div>
+            </div>
+
+            <div class="consejo">
+                <div class="num-consejo">9</div>
+                <div class="texto-consejo">
+                    <h3>🗣️ Expresa lo que sientes</h3>
+                    <p><strong>No guardes todo para ti. Habla con personas de confianza cuando te sientas triste, estresado o feliz. Compartir alivia y refuerza tus vínculos afectivos.</strong></p>
+                </div>
+            </div>
+
+            <div class="consejo">
+                <div class="num-consejo">10</div>
+                <div class="texto-consejo">
+                    <h3>⏳ Aprende a poner límites</h3>
+                    <p><strong>Di “no” sin sentir culpa si algo te sobrepasa. Proteger tu tiempo y tu energía no es egoísmo, es necesario para cuidarte.</strong></p>
+                </div>
+            </div>
+
+            <div class="consejo">
+                <div class="num-consejo">11</div>
+                <div class="texto-consejo">
+                    <h3>🌿 Dedícate tiempo solo a ti</h3>
+                    <p><strong>Reserva al menos un momento al día para algo que te guste de verdad: escuchar música, pintar, escribir, caminar o simplemente descansar. Haz de esto un hábito, no algo excepcional.</strong></p>
+                </div>
+            </div>
+
+            <div class="consejo">
+                <div class="num-consejo">12</div>
+                <div class="texto-consejo">
+                    <h3>🤝 Cuida tus relaciones</h3>
+                    <p><strong>Pasa tiempo con personas que te aporten bienestar, te escuchen y te valoren. Aléjate de relaciones que te generen malestar o te desgasten.</strong></p>
+                </div>
+            </div>
+
+            <div class="consejo">
+                <div class="num-consejo">13</div>
+                <div class="texto-consejo">
+                    <h3>🚫 Evita hábitos dañinos</h3>
+                    <p><strong>Reduce el consumo de tabaco, alcohol y alimentos ultraprocesados. Estos afectan tu salud a corto y largo plazo, así como tu vitalidad y tu aspecto.</strong></p>
+                </div>
+            </div>
+
+            <div class="consejo">
+                <div class="num-consejo">14</div>
+                <div class="texto-consejo">
+                    <h3>🧹 Mantén orden y limpieza en tu entorno</h3>
+                    <p><strong>Tu espacio influye en tu tranquilidad. Mantén ordenado lo que te rodea, ya que un entorno limpio ayuda a tener la mente más clara y reduce la ansiedad.</strong></p>
+                </div>
+            </div>
+
+            <div class="consejo">
+                <div class="num-consejo">15</div>
+                <div class="texto-consejo">
+                    <h3>💖 Sé amable contigo mismo/a</h3>
+                    <p><strong>Trátate con la misma compasión que tratarías a alguien que quieres. Acepta que no eres perfecto/a, celebra tus logros y perdónate cuando te equivoques. El cuidado personal empieza por el cariño hacia ti.</strong></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="tarjeta reveal">
+            <h1 style="color: blue;"><strong>Conclusión 💜</strong></h1>
+            <p class="frase-destacada"><strong>“Pequeños cambios, pasos constantes y una actitud abierta pueden transformar cualquier día. Agradecemos que te hayas tomado este tiempo para leer estos consejos: el siguiente paso es ponerlos en práctica, aunque sea de a uno. Empieza hoy, con calma, y confía en que cada intento cuenta.”</strong></p>
+            <img src="Imagen de Cierre.png" alt="Cuidado personal — amor propio y bienestar">
+        </section>
+
+        <section class="tarjeta reveal">
+            <h1 class="titulo-cierre"><strong>Cuídate 😊✨</strong></h1>
+            <p><strong>Empieza hoy con uno solo de estos consejos. Tu cuerpo y tu mente te lo van a agradecer.</strong></p>
+        </section>
+
+        <footer><strong>Cuidado personal: amor propio en acción 💛</strong></footer>
+    </main>
+
+    <button class="boton-arriba" id="botonArriba" aria-label="Volver arriba">⬆️</button>
+
+    <script>
+        /* ===== Barra de progreso de lectura ===== */
+        const barra = document.getElementById('barraProgreso');
+        window.addEventListener('scroll', () => {
+            const alto = document.documentElement.scrollHeight - window.innerHeight;
+            barra.style.width = (window.scrollY / alto * 100) + '%';
+        });
+
+        /* ===== Conteo animado del número de consejos ===== */
+        const numero = document.getElementById('numeroConsejos');
+        let n = 0;
+        const cuenta = setInterval(() => {
+            n++;
+            numero.textContent = n;
+            if (n >= 15) clearInterval(cuenta);
+        }, 55);
+
+        /* ===== Aparición al hacer scroll, con efecto escalonado ===== */
+        const observador = new IntersectionObserver((entradas) => {
+            entradas.forEach((e) => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('visible');
+                    observador.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach((el) => observador.observe(el));
+        document.querySelectorAll('.consejo').forEach((el, i) => {
+            el.classList.add('reveal');
+            el.style.transitionDelay = (i % 5 * 70) + 'ms';
+            observador.observe(el);
+        });
+
+        /* ===== Botón volver arriba ===== */
+        const boton = document.getElementById('botonArriba');
+        window.addEventListener('scroll', () => {
+            boton.classList.toggle('visible', window.scrollY > 300);
+        });
+        boton.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>

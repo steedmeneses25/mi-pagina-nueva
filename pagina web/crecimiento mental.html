@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crece mentalmente 🧠</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ============ Paleta y base ============ */
+        :root {
+            --tinta:      #2f3140;
+            --texto:      #4a4c5e;
+            --suave:      #6b6d80;
+            --lila:       #9a8ce0;
+            --celeste:    #7fb3e8;
+            --menta:      #7ed3b2;
+            --durazno:    #f6c6a8;
+            --rosa:       #e88bb0;
+            --tarjeta:    rgba(255, 255, 255, 0.72);
+            --sombra:     0 12px 34px rgba(120, 120, 180, 0.14);
+        }
+
+        * { box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Nunito', 'Segoe UI', Arial, sans-serif;
+            color: var(--texto);
+            line-height: 1.8;
+            text-align: center;
+            padding: 46px 18px 100px;
+            /* Fondo lindo: gradiente animado suave */
+            background: linear-gradient(135deg, #eef2ff 0%, #f7effc 32%, #eef9f3 66%, #fff4ec 100%);
+            background-size: 300% 300%;
+            animation: fondoGradiente 18s ease infinite;
+        }
+
+        @keyframes fondoGradiente {
+            0%   { background-position: 0% 50%; }
+            50%  { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* ============ Burbujas decorativas flotantes ============ */
+        .burbuja {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.45;
+            z-index: 0;
+            pointer-events: none;
+            animation: flotarBurbuja 14s ease-in-out infinite;
+        }
+        .burbuja.b1 { width: 340px; height: 340px; background: #c9bcf5; top: -90px;  left: -80px; }
+        .burbuja.b2 { width: 280px; height: 280px; background: #bfe6d8; bottom: -60px; right: -70px; animation-delay: -5s; }
+        .burbuja.b3 { width: 240px; height: 240px; background: #fbd6c4; top: 45%; left: 60%; animation-delay: -9s; }
+
+        @keyframes flotarBurbuja {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50%      { transform: translate(28px, -34px) scale(1.08); }
+        }
+
+        main { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; }
+
+        /* ============ Tarjetas ============ */
+        .tarjeta {
+            background: var(--tarjeta);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            border-radius: 24px;
+            padding: 34px 36px;
+            margin: 26px 0;
+            box-shadow: var(--sombra);
+            transition: transform .35s ease, box-shadow .35s ease;
+        }
+        .tarjeta:hover { box-shadow: 0 16px 40px rgba(120, 120, 180, 0.2); }
+
+        /* ============ Animación de aparición al hacer scroll ============ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity .7s ease, transform .7s ease;
+        }
+        .reveal.visible { opacity: 1; transform: none; }
+
+        /* Entrada del hero al cargar la página */
+        .hero { animation: heroIn 1s ease both; }
+        @keyframes heroIn {
+            from { opacity: 0; transform: translateY(28px); }
+            to   { opacity: 1; transform: none; }
+        }
+
+        /* ============ Tipografía ============ */
+        h1, h2, h3 {
+            font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+            color: var(--tinta);
+            line-height: 1.35;
+            margin: .3em 0 .7em;
+        }
+        h1 {
+            font-size: 1.85rem;
+            padding-bottom: 8px;
+        }
+        h1::after {
+            content: "";
+            display: block;
+            height: 4px;
+            width: 74px;
+            margin: 10px auto 0;
+            border-radius: 4px;
+            background: linear-gradient(90deg, var(--lila), var(--celeste), var(--menta));
+        }
+        h2 { font-size: 1.22rem; }
+        h3 { font-size: 1.05rem; color: #4f74c9; }
+
+        p { margin: .8em 0; }
+
+        /* Suaviza los colores inline originales (rojo/verde/azul/gris) */
+        h1[style*="red"]   { color: #d9577a !important; }
+        h1[style*="green"] { color: #3a9d6e !important; }
+        h1[style*="blue"]  { color: #4f74c9 !important; }
+        h1[style*="Grey"]  { color: #7c828e !important; }
+
+        /* ============ Hero ============ */
+        .hero .etiqueta-inicio {
+            display: inline-block;
+            letter-spacing: 3px;
+            font-size: .85rem;
+            font-weight: 800;
+            color: #9a6bb8;
+            background: #f3ecff;
+            border: 1px solid #e6d8fb;
+            padding: 7px 20px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+        .hero .titulo-principal {
+            font-size: 2.35rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #7c6bd6, #4f74c9, #3a9d6e, #7c6bd6);
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: brilloTitulo 6s ease infinite;
+        }
+        @keyframes brilloTitulo {
+            0%, 100% { background-position: 0% 50%; }
+            50%      { background-position: 100% 50%; }
+        }
+        .hero .frase-inicial {
+            font-size: 1.12rem;
+            color: var(--suave);
+            font-style: italic;
+            max-width: 640px;
+            margin: 14px auto;
+        }
+
+        /* Emoji que rebota suavemente */
+        .emoji-rebote {
+            display: inline-block;
+            animation: rebotar 2.4s ease-in-out infinite;
+        }
+        @keyframes rebotar {
+            0%, 100% { transform: translateY(0); }
+            50%      { transform: translateY(-8px); }
+        }
+
+        /* ============ Chips (¿Qué encontrarás?) ============ */
+        .chips { margin-top: 14px; }
+        .chip {
+            display: inline-block;
+            font-family: 'Poppins', sans-serif;
+            font-size: .95rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #eef0ff, #e8f7f1);
+            border: 1px solid #e3e6f7;
+            border-radius: 999px;
+            padding: 10px 22px;
+            margin: 8px 6px;
+            color: #4a4c68;
+            transition: transform .3s ease, box-shadow .3s ease;
+        }
+        .chip:hover {
+            transform: translateY(-5px) scale(1.04);
+            box-shadow: 0 10px 22px rgba(120, 120, 180, .18);
+        }
+
+        /* ============ Lista de pilares ============ */
+        ul { list-style: none; padding: 0; margin: 10px 0 0; text-align: left; }
+        ul li {
+            background: rgba(255, 255, 255, 0.72);
+            border-left: 4px solid var(--celeste);
+            border-radius: 14px;
+            padding: 14px 20px;
+            margin: 13px 0;
+            box-shadow: 0 6px 16px rgba(120, 120, 180, .1);
+            transition: transform .3s ease, box-shadow .3s ease;
+        }
+        ul li:hover {
+            transform: translateX(9px);
+            box-shadow: 0 10px 24px rgba(120, 120, 180, .2);
+        }
+
+        /* ============ Puntos de mentalidad fuerte ============ */
+        .punto {
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 16px;
+            padding: 16px 22px;
+            margin: 14px 0;
+            transition: transform .3s ease;
+        }
+        .punto:hover { transform: translateY(-4px); }
+        .punto h3 { margin-bottom: .3em; }
+
+        /* ============ Frases / reflexiones ============ */
+        .frase {
+            background: linear-gradient(135deg, #f6f2ff, #eef8f4);
+            border-left: 5px solid var(--lila);
+            border-radius: 16px;
+            padding: 20px 24px;
+            margin: 16px 0;
+            font-style: italic;
+            color: #55506e;
+        }
+
+        /* ============ Imágenes ============ */
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 18px;
+            display: block;
+            margin: 24px auto 8px;
+            box-shadow: 0 12px 28px rgba(90, 90, 150, .22);
+            transition: transform .45s ease, box-shadow .45s ease;
+        }
+        img:hover {
+            transform: scale(1.035);
+            box-shadow: 0 18px 36px rgba(90, 90, 150, .3);
+        }
+        img.flotante { animation: flotar 4.6s ease-in-out infinite; }
+        @keyframes flotar {
+            0%, 100% { transform: translateY(0); }
+            50%      { transform: translateY(-12px); }
+        }
+
+        /* ============ Botón volver arriba ============ */
+        .boton-arriba {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 52px;
+            height: 52px;
+            background: linear-gradient(135deg, #9a8ce0, #7fb3e8);
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            font-size: 22px;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(120, 120, 180, .35);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: all .4s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .boton-arriba.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+            animation: pulso 2.2s ease-in-out infinite;
+        }
+        @keyframes pulso {
+            0%, 100% { box-shadow: 0 6px 18px rgba(120, 120, 180, .35); }
+            50%      { box-shadow: 0 6px 26px rgba(154, 140, 224, .6); }
+        }
+        .boton-arriba:hover {
+            transform: translateY(-4px);
+            background: linear-gradient(135deg, #8676d4, #6aa3e0);
+        }
+        .boton-arriba:active { transform: translateY(0); }
+
+        /* ============ Pie de página ============ */
+        footer {
+            margin-top: 40px;
+            color: var(--suave);
+            font-size: .9rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ============ Movimiento reducido (accesibilidad) ============ */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+            .reveal { opacity: 1; transform: none; }
+        }
+
+        /* ============ Responsive ============ */
+        @media (max-width: 600px) {
+            body { padding: 28px 12px 90px; }
+            .tarjeta { padding: 24px 20px; }
+            .hero .titulo-principal { font-size: 1.75rem; }
+            h1 { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Fondo decorativo -->
+    <div class="burbuja b1" aria-hidden="true"></div>
+    <div class="burbuja b2" aria-hidden="true"></div>
+    <div class="burbuja b3" aria-hidden="true"></div>
+
+    <main>
+
+        <!-- ===== Hero / Inicio ===== -->
+        <section class="tarjeta hero">
+            <span class="etiqueta-inicio">INICIO</span>
+            <h1 class="titulo-principal"><strong>Crece mentalmente <span class="emoji-rebote">🧠</span><span class="emoji-rebote">👌</span></strong></h1>
+            <p class="frase-inicial"><strong>“El cambio comienza en tu mente. Aprende, mejora y conviértete en una mejor versión de ti mismo.”</strong></p>
+            <img class="flotante" src="crecimiento mental.png" alt="Ilustración de crecimiento mental">
+        </section>
+
+        <!-- ===== ¿Qué es el crecimiento mental? ===== -->
+        <section class="tarjeta reveal">
+            <h1 style="color: green;"><strong>¿Qué es el crecimiento mental?</strong></h1>
+            <p><strong>El crecimiento mental es un proceso mediante el cual aprendemos a conocernos mejor, cambiar nuestra forma de pensar y desarrollar habilidades que nos ayudan a afrontar la vida. No significa ser perfecto ni tener siempre pensamientos positivos, sino aprender de nuestros errores, comprender nuestras emociones y mejorar poco a poco.<br><br>
+            Cada día tenemos la oportunidad de aprender algo nuevo, abandonar hábitos que no nos ayudan y desarrollar una mentalidad más fuerte y consciente.</strong></p>
+        </section>
+
+        <!-- ===== ¿Por qué es importante? ===== -->
+        <section class="tarjeta reveal">
+            <h1 style="color: blue;"><strong>¿Por qué es importante crecer mentalmente?</strong></h1>
+            <p><strong>Crecer mentalmente nos permite comprender mejor quiénes somos y qué queremos conseguir en la vida. También nos ayuda a tomar mejores decisiones, afrontar los problemas con más calma, fortalecer nuestra autoestima y construir relaciones más saludables.<br><br>
+            No podemos controlar todo lo que sucede a nuestro alrededor, pero sí podemos aprender a responder de una manera más consciente ante las dificultades.</strong></p>
+        </section>
+
+        <!-- ===== ¿Qué encontrarás? ===== -->
+        <section class="tarjeta reveal">
+            <h1 style="color: red;"><strong>¿Qué encontrarás en esta página?</strong></h1>
+            <div class="chips">
+                <span class="chip">🧠 Mentalidad fuerte</span>
+                <span class="chip">💛 Autoestima y emociones</span>
+                <span class="chip">📖 Reflexiones y aprendizajes</span>
+            </div>
+        </section>
+
+        <!-- ===== Pilares fundamentales ===== -->
+        <section class="tarjeta reveal">
+            <h1 style="color: red;"><strong>Los pilares fundamentales en el crecimiento mental son estos:</strong></h1>
+            <ul>
+                <li><strong>🧠 Autoconocimiento: Aprender a escucharte, saber quién eres y lo que realmente quieres.</strong></li>
+                <li><strong>💪 Resiliencia: La fuerza para levantarte después de lo difícil y seguir adelante.</strong></li>
+                <li><strong>📖 Aprendizaje constante: Entender que siempre se puede descubrir algo nuevo, sin miedo a no saberlo todo.</strong></li>
+                <li><strong>❤️ Autocuidado: Cuidar tus pensamientos, tus emociones y tu descanso con la misma dedicación que cuidas a quienes amas.</strong></li>
+                <li><strong>🌱 Paciencia contigo mismo/a: Aceptar que crecer toma tiempo, que no hay prisa y que cada paso cuenta.</strong></li>
+            </ul>
+        </section>
+
+        <!-- ===== Mentalidad fuerte ===== -->
+        <section class="tarjeta reveal">
+            <h1 style="color: blue;"><strong>🧠 Mentalidad fuerte</strong></h1>
+            <p><strong>Una mentalidad fuerte no significa que nunca te sientas triste, que nunca te canses o que nunca tengas miedo. Significa que, aunque todo eso pase, tienes la capacidad de seguir adelante, de aprender y de elegir cómo responder.</strong></p>
+            <h2><strong>✨ Lo que define una mentalidad fuerte:</strong></h2>
+
+            <div class="punto">
+                <h3>🔹 No te rindes ante los errores</h3>
+                <p><strong>Ves las equivocaciones como lecciones, no como fracasos. Cada tropiezo te enseña algo nuevo y te hace más sabio/a.</strong></p>
+            </div>
+            <div class="punto">
+                <h3>🔹 Crees en tu capacidad de cambiar</h3>
+                <p><strong>Entiendes que tus habilidades, tu forma de pensar y tu vida pueden mejorar con esfuerzo, práctica y tiempo. No te quedas con "así soy y no puedo cambiar".</strong></p>
+            </div>
+            <div class="punto">
+                <h3>🔹 Controlas tus pensamientos, no ellos a ti</h3>
+                <p><strong>Aprendes a identificar los pensamientos que no te ayudan y los reemplazas por otros más amables y verdaderos. Sabes que lo que piensas influye en lo que sientes y en lo que haces.</strong></p>
+            </div>
+            <div class="punto">
+                <h3>🔹 Aceptas los retos como oportunidades</h3>
+                <p><strong>Lo difícil no te asusta, te motiva. Sabes que salir de tu zona de confort es la única forma de crecer de verdad.</strong></p>
+            </div>
+            <div class="punto">
+                <h3>🔹 Te tratas con respeto y compasión</h3>
+                <p><strong>No te exiges más de lo que das a los demás. Hablas contigo mismo/a con la misma dulzura que le hablarías a alguien que quieres.</strong></p>
+            </div>
+        </section>
+
+        <!-- ===== Última reflexión ===== -->
+        <section class="tarjeta reveal">
+            <h1><strong>✨ Última reflexión:</strong></h1>
+            <h2 class="frase" style="color: green;"><strong>"La mentalidad fuerte no se nace con ella: se construye poco a poco, con cada decisión de levantarte, de intentarlo otra vez y de creer en ti."</strong></h2>
+            <img src="mmmo.png" alt="Imagen de la reflexión final">
+        </section>
+
+        <!-- ===== Autoestima y emociones ===== -->
+        <section class="tarjeta reveal">
+            <h1 style="color: blue;"><strong>Autoestima y emociones</strong></h1>
+            <h2><strong>🔹 ¿Qué tienen en común?</strong></h2>
+            <p><strong>La autoestima es la base sobre la que viven tus emociones, y tus emociones son el espejo donde se refleja tu autoestima. No son cosas separadas: lo que sientes te dice cómo te tratas por dentro, y cómo te tratas influye en todo lo que sientes. No se trata de estar siempre bien, sino de saber acompañarte cuando no lo estás.</strong></p>
+            <h2><strong>🔹 Tus emociones te hablan de ti</strong></h2>
+            <p><strong>La tristeza te recuerda que hay algo que necesitas soltar o cuidar.</strong></p>
+            <p><strong>El miedo te avisa que estás saliendo de tu zona segura.</strong></p>
+            <p><strong>La inseguridad no dice que no valgas, pide que te des más confianza.</strong></p>
+            <p><strong>La vergüenza no es tu culpa: es el hábito de juzgarte con ojos ajenos.</strong></p>
+            <p><strong>La alegría es tu señal de que estás siendo fiel a ti mismo/a.</strong></p>
+        </section>
+
+        <!-- ===== Las heridas también enseñan ===== -->
+        <section class="tarjeta reveal">
+            <h1><strong>🌿 Las heridas también enseñan</strong></h1>
+            <p><strong>Los días en que me sentí menos, los rechazos, los errores que me dolieron… no fueron en vano. Me enseñaron a buscarme dentro, no fuera. Me enseñaron que yo soy la persona que estará conmigo toda la vida: así que más me vale aprender a tratarme bien, a escucharme, a cuidarme. Todo lo que me dolió me enseñó a darme lo que esperaba de los demás.</strong></p>
+        </section>
+
+        <!-- ===== Los días grises ===== -->
+        <section class="tarjeta reveal">
+            <h1 style="color: blue;"><strong>Los días grises también son parte</strong></h1>
+            <h2><strong>Recuerda que en esta vida no todo es tan fácil. Recuerda que a veces las cosas se ponen difíciles y no siempre estaremos bien, por mucho que finjamos una sonrisa ante los demás solo para parecer que todo va bien.<br>
+            No tienes que estar siempre perfecto/a, ni ocultar lo que sientes, ni cargar todo tú solo/a. Está bien tener días grises, está bien no saber qué hacer, y está bien no sonreír cuando por dentro te duele. Tu valor no depende de parecer bien, sino de sentirte bien contigo mismo/a, incluso en los momentos difíciles.</strong></h2>
+            <img src="imagen difepng.png" alt="Los días grises también son parte">
+        </section>
+
+        <!-- ===== La autoestima ===== -->
+        <section class="tarjeta reveal">
+            <h1 style="color: Grey;"><strong>"La autoestima" 🧥</strong></h1>
+            <h2 class="frase"><strong>"La autoestima no es creerse mejor que nadie. Es entender que no hay nadie como tú, y que eso ya es suficiente."</strong></h2>
+            <h2 class="frase"><strong>"A veces esperamos que alguien nos llene de cariño para sentir que valemos algo. Y la verdad es que el amor que necesitabas todo este tiempo era el tuyo propio."</strong></h2>
+            <h2 class="frase"><strong>"No eres lo que logras, ni lo que fallas, ni lo que dicen de ti. Eres quien aprende, quien intenta, quien siente y sigue adelante. Eso vale mucho más."</strong></h2>
+        </section>
+
+        <!-- ===== Emociones no enemigas ===== -->
+        <section class="tarjeta reveal">
+            <h1><strong>💛 Las emociones no son tus enemigas</strong></h1>
+            <p><strong>Las emociones no vienen para hacerte daño, vienen para avisarte algo. La tristeza te dice que hay algo que necesitas soltar o cuidar. El miedo te avisa que estás creciendo. La rabia te muestra dónde te están faltando al respeto. La alegría te confirma que vas por buen camino. Ninguna es mala: todas te cuidan.</strong></p>
+
+            <h1><strong>Cada emoción tiene un mensaje</strong></h1>
+            <p><strong>La tristeza no es derrota, es tu corazón pidiendo ser escuchado y te ayuda a soltar lo que ya no te sirve; el miedo no te dice que te detengas, te avisa que estás saliendo de lo conocido y es señal de que estás creciendo; la rabia, cuando la escuchas con calma, te muestra dónde te lastiman, dónde necesitas poner un límite y defenderte; la inseguridad no dice que no valgas, te pide que confíes más en ti y que dejes de compararte con los demás; y la alegría es tu energía recordándote que mereces disfrutar y estar bien. Ninguna emoción es mala: todas vienen a cuidarte, a guiarte y a enseñarte algo importante de ti mismo/a.</strong></p>
+            <img src="s.jpeg" alt="Cada emoción tiene un mensaje">
+        </section>
+
+        <footer><strong>Con cariño, para tu crecimiento mental 💙</strong></footer>
+    </main>
+
+    <!-- ===== Botón Volver Arriba ===== -->
+    <button class="boton-arriba" id="botonArriba" aria-label="Volver arriba">↑</button>
+
+    <script>
+        // Aparición suave al hacer scroll (tarjetas, frases y lista)
+        const observador = new IntersectionObserver((entradas) => {
+            entradas.forEach((entrada) => {
+                if (entrada.isIntersecting) {
+                    entrada.target.classList.add('visible');
+                    observador.unobserve(entrada.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach((el) => observador.observe(el));
+
+        // Entrada escalonada de los elementos de la lista de pilares
+        document.querySelectorAll('ul li').forEach((li, i) => {
+            li.classList.add('reveal');
+            li.style.transitionDelay = (i * 90) + 'ms';
+            observador.observe(li);
+        });
+
+        // ===== Botón volver arriba =====
+        const boton = document.getElementById('botonArriba');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                boton.classList.add('visible');
+            } else {
+                boton.classList.remove('visible');
+            }
+        });
+
+        boton.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi espacio de rutinas ✨</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+#subirBtn {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #9a8ce0, #7fb3e8);
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0,0,0,.25);
+  opacity: 0;
+  visibility: hidden;
+  transition: .3s;
+}
+#subirBtn.ver { opacity: 1; visibility: visible; }
+#subirBtn:hover { transform: translateY(-3px); }
+
+        /* ============ Paleta y base ============ */
+        :root {
+            --tinta:   #2f3140;
+            --texto:   #4a4c5e;
+            --suave:   #6b6d80;
+            --lila:    #9a8ce0;
+            --celeste: #7fb3e8;
+            --menta:   #7ed3b2;
+            --tarjeta: rgba(255, 255, 255, 0.74);
+            --sombra:  0 12px 34px rgba(120, 120, 180, 0.14);
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Nunito', 'Segoe UI', Arial, sans-serif;
+            color: var(--texto);
+            line-height: 1.8;
+            text-align: center;
+            padding: 46px 18px 80px;
+            background: linear-gradient(135deg, #eef9f3 0%, #eef2ff 32%, #f7effc 66%, #fff4ec 100%);
+            background-size: 300% 300%;
+            animation: fondoGradiente 18s ease infinite;
+        }
+
+        @keyframes fondoGradiente {
+            0%   { background-position: 0% 50%; }
+            50%  { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .burbuja {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.42;
+            z-index: 0;
+            pointer-events: none;
+            animation: flotarBurbuja 14s ease-in-out infinite;
+        }
+        .burbuja.b1 { width: 340px; height: 340px; background: #bfe6d8; top: -90px;  left: -80px; }
+        .burbuja.b2 { width: 280px; height: 280px; background: #c9bcf5; bottom: -60px; right: -70px; animation-delay: -5s; }
+        .burbuja.b3 { width: 240px; height: 240px; background: #fbd6c4; top: 45%;  left: 60%;  animation-delay: -9s; }
+
+        @keyframes flotarBurbuja {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50%      { transform: translate(28px, -34px) scale(1.08); }
+        }
+
+        main { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; }
+
+        .tarjeta {
+            background: var(--tarjeta);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            border-radius: 24px;
+            padding: 34px 36px;
+            margin: 26px 0;
+            box-shadow: var(--sombra);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity .7s ease, transform .7s ease;
+        }
+        .reveal.visible { opacity: 1; transform: none; }
+
+        .hero { animation: heroIn 1s ease both; }
+        @keyframes heroIn {
+            from { opacity: 0; transform: translateY(28px); }
+            to   { opacity: 1; transform: none; }
+        }
+
+        h1, h2, h3 {
+            font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+            color: var(--tinta);
+            line-height: 1.35;
+            margin: .3em 0 .7em;
+        }
+        h1 { font-size: 1.85rem; padding-bottom: 8px; }
+        h1::after {
+            content: "";
+            display: block;
+            height: 4px;
+            width: 74px;
+            margin: 10px auto 0;
+            border-radius: 4px;
+            background: linear-gradient(90deg, var(--menta), var(--celeste), var(--lila));
+        }
+        h2 { font-size: 1.22rem; }
+        h3 { font-size: 1.08rem; color: #4f74c9; margin: 0; }
+        p  { margin: .8em 0; }
+
+        h1[style*="red"], h2[style*="red"] { color: #d9577a !important; }
+        h1[style*="blue"]                  { color: #4f74c9 !important; }
+
+        .divisor { color: var(--lila); letter-spacing: 8px; margin: 4px 0 0; font-size: 1rem; }
+
+        .etiqueta-inicio {
+            display: inline-block;
+            letter-spacing: 1px;
+            font-weight: 800;
+            font-size: .92rem;
+            color: #3f8f72;
+            background: #e6f7f0;
+            border: 1px solid #cdeede;
+            padding: 7px 20px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+        .hero .titulo-principal {
+            font-size: 2.15rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #3a9d6e, #4f74c9, #9a8ce0, #3a9d6e);
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: brilloTitulo 6s ease infinite;
+        }
+        @keyframes brilloTitulo {
+            0%, 100% { background-position: 0% 50%; }
+            50%      { background-position: 100% 50%; }
+        }
+        .hero .frase-inicial {
+            font-size: 1.06rem;
+            color: var(--suave);
+            max-width: 660px;
+            margin: 16px auto;
+        }
+        .emoji-rebote { display: inline-block; animation: rebotar 2.4s ease-in-out infinite; }
+        @keyframes rebotar {
+            0%, 100% { transform: translateY(0); }
+            50%      { transform: translateY(-8px); }
+        }
+
+        ul { list-style: none; padding: 0; margin: 14px 0 0; text-align: left; }
+        ul li {
+            background: rgba(255, 255, 255, 0.74);
+            border-left: 4px solid var(--menta);
+            border-radius: 14px;
+            padding: 13px 20px;
+            margin: 12px 0;
+        }
+        ul li::before { content: "✅ "; }
+
+        .grid-beneficios {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 14px;
+        }
+        .beneficio {
+            background: rgba(255, 255, 255, 0.66);
+            border-radius: 18px;
+            padding: 18px 16px;
+            text-align: center;
+        }
+        .beneficio .icono { font-size: 2rem; display: block; margin-bottom: 8px; }
+        .beneficio strong { display: block; color: var(--tinta); margin-bottom: 4px; }
+        .beneficio p { margin: 0; font-size: .95rem; color: var(--suave); }
+
+        .dia-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 14px;
+        }
+        .dia {
+            background: rgba(255, 255, 255, 0.66);
+            border-radius: 18px;
+            padding: 18px 20px;
+            text-align: left;
+        }
+        .dia h3 { text-align: center; margin-bottom: 8px; }
+        .dia ul { margin: 6px 0 0; }
+        .dia li { padding: 8px 12px; margin: 8px 0; font-size: .95rem; }
+
+        .paso {
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+            background: rgba(255, 255, 255, 0.66);
+            border-radius: 18px;
+            padding: 20px 22px;
+            margin: 16px 0;
+            text-align: left;
+        }
+        .paso .num {
+            flex: 0 0 auto;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: #fff;
+            background: linear-gradient(135deg, var(--lila), var(--celeste));
+            box-shadow: 0 6px 14px rgba(120, 120, 220, .3);
+        }
+        .paso .texto p { margin: .2em 0 0; }
+
+        .frase {
+            background: linear-gradient(135deg, #eef8f4, #f6f2ff);
+            border-left: 5px solid var(--menta);
+            border-radius: 16px;
+            padding: 20px 24px;
+            margin: 16px 0;
+            color: #4d5a55;
+        }
+
+        .tip {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            background: rgba(255, 255, 255, 0.66);
+            border-radius: 16px;
+            padding: 15px 18px;
+            margin: 12px 0;
+            text-align: left;
+        }
+        .tip .icono { font-size: 1.5rem; flex: 0 0 auto; }
+        .tip p { margin: 0; }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 18px;
+            display: block;
+            margin: 24px auto 8px;
+            box-shadow: 0 12px 28px rgba(90, 90, 150, .22);
+        }
+        img.flotante { animation: flotar 4.6s ease-in-out infinite; }
+        @keyframes flotar {
+            0%, 100% { transform: translateY(0); }
+            50%      { transform: translateY(-12px); }
+        }
+
+        footer { margin-top: 40px; color: var(--suave); font-size: .9rem; position: relative; z-index: 1; }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+            .reveal { opacity: 1; transform: none; }
+        }
+
+        @media (max-width: 700px) {
+            .grid-beneficios, .dia-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 600px) {
+            body { padding: 28px 12px 80px; }
+            .tarjeta { padding: 24px 20px; }
+            .hero .titulo-principal { font-size: 1.6rem; }
+            h1 { font-size: 1.48rem; }
+            .paso { flex-direction: column; gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="burbuja b1" aria-hidden="true"></div>
+    <div class="burbuja b2" aria-hidden="true"></div>
+    <div class="burbuja b3" aria-hidden="true"></div>
+
+    <main>
+
+        <section class="tarjeta hero">
+            <span class="etiqueta-inicio">✨ Tu espacio de rutinas</span>
+            <h1 class="titulo-principal"><strong>Bienvenido/a a tu espacio de rutinas</strong></h1>
+            <p class="frase-inicial"><strong>Aquí encontrarás formas de organizar tus días con calma y cariño. Recuerda: una rutina no es para atarte ni presionarte, es para cuidarte, para darte orden y tranquilidad. Tú decides qué tomar, qué cambiar y a qué ritmo avanzar. No hay prisa ni obligación de ser perfecto/a: solo se trata de construir hábitos que te hagan sentir bien. Adelante, este camino es tuyo ✨</strong></p>
+        </section>
+
+        <section class="tarjeta reveal">
+            <h1><strong>Lista personal de hábitos 🌱</strong></h1>
+            <p><strong>Un espacio para que cada quien anote lo suyo:</strong></p>
+            <ul>
+                <li><strong>Beber agua al despertar 💧</strong></li>
+                <li><strong>Respirar profundo 3 veces 🌬️</strong></li>
+                <li><strong>Descansar la vista cada 2 horas 👀</strong></li>
+                <li><strong>Hacer algo que me guste 🎶</strong></li>
+                <li><strong>Soltar el celular antes de dormir 📵</strong></li>
+                <li><strong>Perdonarme si no cumplo todo 💛</strong></li>
+            </ul>
+            <img class="flotante" src="habitos.jpeg" alt="Lista de hábitos">
+        </section>
+
+        <section class="tarjeta reveal">
+            <h1><strong>¿Por qué una rutina suave ayuda? 🌿</strong></h1>
+            <p><strong>No se trata de vivir con horarios estrictos, sino de darle a tu día pequeños puntos de apoyo que te hagan sentir más tranquilo/a.</strong></p>
+            <div class="grid-beneficios">
+                <div class="beneficio">
+                    <span class="icono">🧘</span>
+                    <strong>Calma mental</strong>
+                    <p>Baja la ansiedad al tener días con orden claro y menos vueltas en la cabeza.</p>
+                </div>
+                <div class="beneficio">
+                    <span class="icono">😴</span>
+                    <strong>Mejor descanso</strong>
+                    <p>Una rutina nocturna ayuda al cuerpo a relajarse y a dormir más reparado.</p>
+                </div>
+                <div class="beneficio">
+                    <span class="icono">🧠</span>
+                    <strong>Mente más clara</strong>
+                    <p>Hay menos decisiones pendientes y más espacio para pensar con calma.</p>
+                </div>
+                <div class="beneficio">
+                    <span class="icono">💪</span>
+                    <strong>Menos agobio</strong>
+                    <p>Haces una cosa a la vez, sin intentar resolver todo en el mismo momento.</p>
+                </div>
+                <div class="beneficio">
+                    <span class="icono">⏰</span>
+                    <strong>Tiempo para ti</strong>
+                    <p>Reservas espacios del día que antes se perdían entre pantallas y prisas.</p>
+                </div>
+                <div class="beneficio">
+                    <span class="icono">💛</span>
+                    <strong>Más amor propio</strong>
+                    <p>Te demuestras con hechos que importa cómo te tratas y cómo te cuidas.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="tarjeta reveal">
+            <h1><strong>Ejemplo de un día tranquilo ☀️🌙</strong></h1>
+            <p><strong>Puedes tomar estas ideas y quitar o cambiar las que no vayan contigo. Lo importante es que se sienta tuyo.</strong></p>
+            <div class="dia-grid">
+                <div class="dia">
+                    <h3>Mañana ☀️</h3>
+                    <ul>
+                        <li><strong>Tomar agua al despertar 💧</strong></li>
+                        <li><strong>3 respiraciones profundas antes de empezar 🌬️</strong></li>
+                        <li><strong>Escribir 3 cosas que sí quiero hoy ✍️</strong></li>
+                    </ul>
+                </div>
+                <div class="dia">
+                    <h3>Tarde 🌤️</h3>
+                    <ul>
+                        <li><strong>Pausa de 5 minutos sin pantalla 📵</strong></li>
+                        <li><strong>Si llega un pensamiento feo: respirar y cambiarlo ✨</strong></li>
+                        <li><strong>Mover el cuerpo un ratito (caminar, estirarse) 🚶</strong></li>
+                    </ul>
+                </div>
+                <div class="dia">
+                    <h3>Noche 🌙</h3>
+                    <ul>
+                        <li><strong>Bajar el brillo del celular y soltarlo temprano 📱</strong></li>
+                        <li><strong>Anotar un logro pequeño del día ⭐</strong></li>
+                        <li><strong>Respiración lenta antes de acostarte 😌</strong></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="tarjeta reveal">
+            <h1 style="color: blue;"><strong>Mente Descontrolada, Vida Afectada: El Costo de No Filtrar Nuestros Pensamientos</strong></h1>
+            <div class="frase">
+                <p><strong>“A veces, los pensamientos nos afectan más de lo que imaginamos. Podemos caer en espirales de negatividad que terminan empeorando las situaciones por una simple idea maliciosa. Estos pensamientos negativos no solo distorsionan nuestra visión del mundo, sino que también nos impiden ser auténticos, dejándonos bloqueados por lo que creemos que los demás piensan de nosotros.”</strong></p>
+                <p><strong>“La rutina que proponemos es una herramienta poderosa para romper ese ciclo. Su objetivo es entrenar tu mente para enfocarse en lo positivo y constructivo, ayudándote a recuperar tu libertad interior y a ver la vida con una perspectiva más saludable.”</strong></p>
+            </div>
+        </section>
+
+        <section class="tarjeta reveal">
+            <h1><strong>Frases para leer en días grises 🌧️☁️</strong></h1>
+            <p class="frase"><strong>“No tienes que hacer todo hoy. Con dar un paso pequeño ya avanzaste más de lo que crees.”</strong></p>
+            <p class="frase"><strong>“Un día difícil no equivale a una vida difícil. Respiro, me abrazo y sigo suavecito, sin exigirme de más.”</strong></p>
+            <p class="frase"><strong>“Permítete descansar sin sentir culpa: cuidarte también es progresar.”</strong></p>
+            <p class="frase"><strong>“No comparas tu proceso con lo que otros muestran por fuera. Tu camino se ve distinto por dentro, y eso está bien.”</strong></p>
+        </section>
+
+        <section class="tarjeta reveal">
+            <h2 style="color: red;"><strong>🌼 Rutina de 3 pasos para una mente positiva:</strong></h2>
+            <div class="paso">
+                <div class="num">1</div>
+                <div class="texto">
+                    <h3>Mañana ☀️</h3>
+                    <p><strong>Escribe 3 cosas que te hagan sentir bien (ej. café, sol, música).</strong></p>
+                </div>
+            </div>
+            <div class="paso">
+                <div class="num">2</div>
+                <div class="texto">
+                    <h3>Durante el día 🌬️</h3>
+                    <p><strong>Si llega un pensamiento negativo, respira y cámbialo por uno neutro o positivo.</strong></p>
+                </div>
+            </div>
+            <div class="paso">
+                <div class="num">3</div>
+                <div class="texto">
+                    <h3>Noche 🌙</h3>
+                    <p><strong>Anota 1 logro pequeño del día, aunque sea mínimo.</strong></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="tarjeta reveal">
+            <h1><strong>Tips para no tirar la toalla 🤍</strong></h1>
+            <div class="tip">
+                <span class="icono">🌱</span>
+                <p><strong>Empieza por una sola cosa, no por diez al mismo tiempo. Un hábito pequeño que sí repites vale más que una lista enorme que se abandona a los dos días.</strong></p>
+            </div>
+            <div class="tip">
+                <span class="icono">🐢</span>
+                <p><strong>Ve a tu propio ritmo: lento pero constante funciona mejor que intenso por tres días y luego nada.</strong></p>
+            </div>
+            <div class="tip">
+                <span class="icono">🤍</span>
+                <p><strong>Si un día no cumples, no te castigues. Mañana se vuelve a intentar sin culpa; fallar no es perder, es aprender.</strong></p>
+            </div>
+            <div class="tip">
+                <span class="icono">🎉</span>
+                <p><strong>Celebra lo pequeño: cada hábito cumplido, por simple que parezca, es un triunfo que merece reconocimiento.</strong></p>
+            </div>
+            <div class="tip">
+                <span class="icono">📝</span>
+                <p><strong>Se nota que tu rutina te está ayudando cuando sientes menos prisa, duermes un poco mejor, te enfocas más y te hablas con más paciencia.</strong></p>
+            </div>
+        </section>
+
+        <footer><strong>Con calma, un hábito a la vez 💙</strong></footer>
+    </main>
+
+    <script>
+        const observador = new IntersectionObserver(function (entradas) {
+            entradas.forEach(function (e) {
+                if (e.isIntersecting) {
+                    e.target.classList.add('visible');
+                    observador.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(function (el) { observador.observe(el); });
+    </script>
+<button id="subirBtn" onclick="subir()">↑</button>
+
+<style>
+#subirBtn{
+  position:fixed; bottom:25px; right:25px;
+  width:48px; height:48px; border:none; border-radius:50%;
+  background:linear-gradient(135deg,#9a8ce0,#7fb3e8);
+  color:#fff; font-size:20px; cursor:pointer;
+  box-shadow:0 6px 18px rgba(0,0,0,.25);
+  opacity:0; visibility:hidden; transition:.3s;
+}
+#subirBtn.ver{opacity:1; visibility:visible;}
+#subirBtn:hover{transform:translateY(-3px);}
+</style>
+
+<script>
+const btn=document.getElementById('subirBtn');
+window.addEventListener('scroll',()=>btn.classList.toggle('ver',window.scrollY>300));
+function subir(){window.scrollTo({top:0,behavior:'smooth'});}
+</script>
+
+
+</body>
+</html>
